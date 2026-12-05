@@ -6,196 +6,356 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTube">
-<meta name="theme-color" content="#0f0b17">
+<meta name="theme-color" content="#0f0f0f">
 <title>MyTube</title>
 <style>
-:root{--bg:#0f0b17;--card:#1b1527;--text:#f2eefb;--mute:#9d94b8;--accent:#b266ff;--font:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
-body.light{--bg:#f6f2fc;--card:#ffffff;--text:#1b1527;--mute:#6f6688}
+:root{--bg:#0f0f0f;--sf:#272727;--tx:#f1f1f1;--mu:#aaa;--ac:#ff0033;--r:12px;--gap:18px;--fs:15px;--font:Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
-body{padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;margin-top:calc(-1 * env(safe-area-inset-top))}
-form{display:flex;gap:8px}
-input[type=search],input[type=text],input[type=password]{flex:1;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid transparent;background:var(--card);color:var(--text);font:inherit;font-size:16px;outline:none}
-input:focus{border-color:var(--accent)}
-button{font:inherit;color:inherit;cursor:pointer}
-.go{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 16px;font-weight:700}
-h2{margin:6px 16px 10px;font-size:20px}
-#list{display:grid;gap:18px;padding:0 14px}
-@media(min-width:700px){#list{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
-.card{cursor:pointer}
-.th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--card)}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:var(--fs)}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+svg{display:block}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;height:52px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:1.3em;letter-spacing:-.5px}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ib:active{background:var(--sf)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--sf);padding:7px 13px;border-radius:9px;font-weight:600;font-size:.93em}
+.chip.on{background:var(--tx);color:var(--bg)}
+#sub{display:none;align-items:center;justify-content:space-between;padding:4px 14px 10px;font-weight:700}
+#sub.show{display:flex}
+#sub button{color:var(--ac);font-weight:700}
+#list{display:grid;gap:var(--gap);padding:4px 12px 12px}
+.th{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--sf)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.du{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:8px}
-.t{margin:8px 2px 2px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.c{color:var(--mute);font-size:13px;margin:0 2px}
-.msg{padding:40px 24px;text-align:center;color:var(--mute);line-height:1.5}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(128,128,160,.2);z-index:6}
-nav button{flex:1;background:none;border:0;padding:10px 0;font-weight:700;color:var(--mute);border-radius:12px}
-nav button.on{color:var(--accent)}
-.layer{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:none}
+.du{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:.8em;font-weight:600;padding:1px 5px;border-radius:5px}
+.info{display:flex;gap:10px;padding-top:9px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sf);overflow:hidden;display:grid;place-items:center;font-weight:700}
+.av img{width:100%;height:100%;object-fit:cover}
+.t{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c{color:var(--mu);font-size:.85em;margin-top:3px;line-height:1.35}
+.l-grid{grid-template-columns:repeat(2,1fr);column-gap:10px}
+.l-grid .info{padding-top:7px}.l-grid .t{font-size:.92em}.l-grid .av{display:none}
+.l-list .card{display:flex;gap:10px}
+.l-list .th{width:42%;flex:none}.l-list .info{padding:0;flex:1;min-width:0}.l-list .av{display:none}
+@media(min-width:760px){.l-card{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.l-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.msg{padding:50px 24px;text-align:center;color:var(--mu);line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--sf);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7em;color:var(--mu);padding:4px 0}
+nav button.on{color:var(--tx)}
+nav button.on svg{stroke:var(--ac)}
+.layer{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none}
 .layer.open{display:block}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 8px}
-.lbl{font-weight:700}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
-.sw button.on{border-color:var(--text)}
-select{padding:10px;border-radius:12px;background:var(--card);color:var(--text);border:0;font:inherit;font-size:16px}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-weight:700;width:100%;margin-top:22px}
-.ghost{background:var(--card);color:var(--text)}
-.x{background:var(--card);border:0;border-radius:12px;padding:9px 14px;font-weight:700}
-.vid{position:relative;aspect-ratio:16/9;margin:12px -16px;background:#000}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.hint{color:var(--mute);font-size:13px;line-height:1.5;margin:6px 0}
+.ptop{position:sticky;top:0;z-index:2;background:#000;padding-top:env(safe-area-inset-top)}
+.ptop .bar{height:40px;display:flex;align-items:center;padding:0 6px;color:#fff;gap:6px;font-size:.9em}
+.vid{aspect-ratio:16/9;background:#000;width:100%}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.pinfo{padding:12px}
+.pt{font-size:1.2em;font-weight:700;line-height:1.3}
+.pm{color:var(--mu);font-size:.88em;margin-top:6px}
+.acts{display:flex;gap:8px;overflow-x:auto;margin:14px 0;scrollbar-width:none}
+.acts button,.acts a{flex:none;display:flex;align-items:center;gap:7px;background:var(--sf);padding:9px 15px;border-radius:20px;font-weight:600;color:var(--tx);text-decoration:none;font-size:.92em}
+.acts .on{background:var(--tx);color:var(--bg)}
+.up{font-weight:700;margin:6px 0 12px}
+#sov{padding-top:env(safe-area-inset-top)}
+#sf{display:flex;align-items:center;gap:4px;padding:8px}
+#q{flex:1;background:var(--sf);border:0;border-radius:22px;padding:11px 16px;font-size:16px;outline:none}
+.h{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;text-align:left}
+.h svg{color:var(--mu)}
+#settings{padding:calc(10px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:0 14px 6px}
+.sh b{font-size:1.4em}
+#sc{background:var(--sf);border-radius:18px;padding:8px 16px;font-weight:700}
+#sbody{padding:0 14px}
+#sbody h3{margin:22px 0 4px;color:var(--ac);font-size:.9em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--sf)}
+.row input[type=range]{width:50%;accent-color:var(--ac)}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac)}
+.row input[type=color]{width:44px;height:32px;border:0;background:none;padding:0}
+.row select,.row input[type=password]{background:var(--sf);border:0;border-radius:10px;padding:9px 10px;font-size:16px;max-width:55%}
+.sw{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
+.sw button.on{border-color:var(--tx)}
+textarea{width:100%;height:150px;background:var(--sf);border:0;border-radius:10px;padding:10px;font:12px ui-monospace,Menlo,monospace;margin-top:8px}
+.btn{background:var(--ac);color:#fff;border-radius:20px;padding:11px 16px;font-weight:700;margin:8px 8px 0 0}
+.btn.g{background:var(--sf);color:var(--tx)}
+.hint{color:var(--mu);font-size:.82em;line-height:1.45;margin:6px 0}
 </style>
 </head>
 <body>
 <header>
-  <form id="sf"><input id="q" type="search" placeholder="Search YouTube" enterkeyhint="search"><button class="go" type="submit">Go</button></form>
+  <div class="top">
+    <button class="logo" id="logo"><svg width="30" height="21" viewBox="0 0 30 21"><rect width="30" height="21" rx="6" fill="var(--ac)"/><path d="M12 5.5l8 5-8 5z" fill="#fff"/></svg>MyTube</button>
+    <button class="ib" id="hs" data-ic="search" aria-label="Search"></button>
+  </div>
+  <div id="chips"></div>
+  <div id="sub"><span id="subt"></span><button id="subx">Clear</button></div>
 </header>
-<h2 id="title">Trending</h2>
-<div id="list"></div>
+<div id="list" class="l-card"></div>
 <nav>
-  <button data-t="home" class="on">Trending</button>
-  <button data-t="saved">Saved</button>
-  <button data-t="set">Settings</button>
+  <button data-t="home" class="on" data-ic="home"><span>Home</span></button>
+  <button data-t="find" data-ic="search"><span>Search</span></button>
+  <button data-t="saved" data-ic="save"><span>Saved</span></button>
+  <button data-t="set" data-ic="tune"><span>Tweaks</span></button>
 </nav>
 
 <div class="layer" id="player">
-  <button class="x" id="pc">Close</button>
-  <div class="vid" id="vid"></div>
-  <div class="t" id="pt" style="-webkit-line-clamp:4;font-size:18px"></div>
-  <div class="c" id="pch"></div>
-  <button class="btn" id="ps"></button>
+  <div class="ptop"><div class="bar"><button class="ib" id="pcl" data-ic="back" aria-label="Close"></button><span>Now playing</span></div><div class="vid" id="vid"></div></div>
+  <div class="pinfo">
+    <div class="pt" id="pt"></div>
+    <div class="pm" id="pm"></div>
+    <div class="acts"><button id="ps"></button><button id="psh"></button><a id="pyt" target="_blank" rel="noopener"></a></div>
+    <div class="up">Up next</div>
+    <div id="upl" class="l-list" style="display:grid;gap:14px"></div>
+  </div>
+</div>
+
+<div class="layer" id="sov">
+  <form id="sf"><button type="button" class="ib" id="sb" data-ic="back" aria-label="Back"></button><input id="q" type="search" placeholder="Search" enterkeyhint="search"></form>
+  <div id="hist"></div>
 </div>
 
 <div class="layer" id="settings">
-  <div class="row" style="margin-top:0"><h2 style="margin:0">Settings</h2><button class="x" id="sc">Done</button></div>
-  <div class="lbl">YouTube API key</div>
-  <p class="hint">Stays on this phone only. Create one in Google Cloud under APIs &amp; Services &gt; Credentials.</p>
-  <input type="password" id="key" placeholder="Paste your API key" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <div class="row"><span class="lbl">Accent color</span></div>
-  <div class="sw" id="sw"></div>
-  <div class="row"><span class="lbl">Font</span>
-    <select id="font"><option value="round">Rounded</option><option value="sans">Clean</option><option value="serif">Serif</option><option value="mono">Mono</option></select></div>
-  <div class="row"><span class="lbl">Light theme</span><input type="checkbox" id="light"></div>
-  <div class="row"><span class="lbl">Hide Shorts</span><input type="checkbox" id="shorts"></div>
-  <button class="btn" id="save">Save settings</button>
-  <button class="btn ghost" id="clear">Clear saved videos</button>
+  <div class="sh"><b>Tweaks</b><button id="sc">Done</button></div>
+  <div id="sbody"></div>
 </div>
 
 <script>
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({key:'',accent:'#b266ff',font:'round',light:false,hideShorts:true},store.get('mt_settings',{}));
-let saved=store.get('mt_saved',[]);
-let cache={},tab='home',cur=null;
-const FONTS={round:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',sans:'system-ui,-apple-system,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Menlo,monospace'};
-const COLORS=['#b266ff','#ff4d8d','#34d6c4','#ffb347','#5aa7ff','#e63946'];
+const DEF={key:'',accent:'#ff0033',bg:'dark',font:'yt',radius:12,gap:18,fs:15,layout:'card',avatars:true,showViews:true,showDate:true,showDur:true,hideShorts:true,region:'US',per:24,autoplay:true};
+let S=Object.assign({},DEF,{key:(store.get('mt_settings',{}).key)||''},store.get('mt2_settings',{}));
+let saved=store.get('mt_saved',[]),AV=store.get('mt_av',{}),hist=store.get('mt_hist',[]);
+let Q=store.get('mt_q',{d:'',n:0});
+if(Q.d!==new Date().toDateString())Q={d:new Date().toDateString(),n:0};
+let items=[],shown=[],cache={},cur=null,mode={t:'trend',c:''},dirty=false,rid=0;
+
+const FONTS={yt:'Roboto,"Helvetica Neue",Arial,sans-serif',sys:'system-ui,-apple-system,sans-serif',round:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Menlo,monospace'};
+const BG={dark:['#0f0f0f','#272727','#f1f1f1','#aaaaaa'],black:['#000000','#1a1a1a','#f1f1f1','#9a9a9a'],light:['#ffffff','#f0f0f0','#0f0f0f','#606060']};
+const SW=['#ff0033','#b266ff','#ff4d8d','#34d6c4','#ffb347','#3ea6ff'];
+const CH=[['All',''],['Music',10],['Gaming',20],['Entertainment',24],['Comedy',23],['News',25],['Sports',17],['Film',1],['Tech',28],['Education',27]];
+const P={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',save:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',tune:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',share:'<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/>',ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dur=iso=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'')||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
 const p2=n=>String(n).padStart(2,'0');
 const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+p2(m):m)+':'+p2(s)};
 const views=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n;
-const norm=v=>({id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,d:dur(v.contentDetails&&v.contentDetails.duration),v:+(v.statistics&&v.statistics.viewCount)||0});
+const ago=iso=>{const s=(Date.now()-new Date(iso))/1000;for(const[n,v]of[['year',31536000],['month',2592000],['week',604800],['day',86400],['hour',3600],['minute',60]])if(s>=v){const k=Math.floor(s/v);return k+' '+n+(k>1?'s':'')+' ago'}return 'just now'};
+const norm=v=>({id:v.id,title:v.snippet.title,ch:v.snippet.channelTitle,cid:v.snippet.channelId,pub:v.snippet.publishedAt,d:dur(v.contentDetails&&v.contentDetails.duration),v:+(v.statistics&&v.statistics.viewCount)||0});
 
 function theme(){
-  const r=document.documentElement.style;
-  r.setProperty('--accent',S.accent);
-  r.setProperty('--font',FONTS[S.font]||FONTS.round);
-  document.body.classList.toggle('light',!!S.light);
+  const B=BG[S.bg]||BG.dark,r=document.documentElement.style;
+  r.setProperty('--bg',B[0]);r.setProperty('--sf',B[1]);r.setProperty('--tx',B[2]);r.setProperty('--mu',B[3]);
+  r.setProperty('--ac',S.accent);r.setProperty('--r',S.radius+'px');r.setProperty('--gap',S.gap+'px');r.setProperty('--fs',S.fs+'px');
+  r.setProperty('--font',FONTS[S.font]||FONTS.yt);r.colorScheme=S.bg==='light'?'light':'dark';
+  $('meta[name=theme-color]').content=B[0];
 }
-async function api(path,params){
+async function api(path,p){
   const u=new URL('https://www.googleapis.com/youtube/v3/'+path);
-  Object.entries(Object.assign({},params,{key:S.key})).forEach(([k,v])=>u.searchParams.set(k,v));
+  Object.entries(Object.assign({},p,{key:S.key})).forEach(([k,v])=>{if(v!==''&&v!=null)u.searchParams.set(k,v)});
+  Q.n+=path==='search'?100:1;store.set('mt_q',Q);
   const r=await fetch(u),j=await r.json();
   if(!r.ok)throw new Error((j.error&&j.error.message)||'Request failed');
   return j;
 }
+async function avatars(list){
+  const need=[...new Set(list.map(x=>x.cid).filter(c=>c&&!AV[c]))].slice(0,50);
+  if(!need.length)return;
+  try{
+    const j=await api('channels',{part:'snippet',id:need.join(','),maxResults:50});
+    if(Object.keys(AV).length>400)AV={};
+    j.items.forEach(c=>{AV[c.id]=c.snippet.thumbnails.default.url});
+    store.set('mt_av',AV);
+  }catch(e){}
+}
 function card(x){
   cache[x.id]=x;
-  return `<div class="card" data-id="${x.id}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg"><span class="du">${x.d?fmt(x.d):'LIVE'}</span></div><div class="t">${esc(x.title)}</div><div class="c">${esc(x.ch)}${x.v?' · '+views(x.v)+' views':''}</div></div>`;
+  const av=S.avatars?`<div class="av">${AV[x.cid]?`<img src="${AV[x.cid]}" alt="">`:esc((x.ch||'?')[0])}</div>`:'';
+  const m=[esc(x.ch)];
+  if(S.showViews&&x.v)m.push(views(x.v)+' views');
+  if(S.showDate&&x.pub)m.push(ago(x.pub));
+  return `<div class="card" data-id="${x.id}"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg">${S.showDur?`<span class="du">${x.d?fmt(x.d):'LIVE'}</span>`:''}</div><div class="info">${av}<div><div class="t">${esc(x.title)}</div><div class="c">${m.join(' · ')}</div></div></div></div>`;
 }
-function show(list,empty){
-  if(S.hideShorts)list=list.filter(x=>x.d===0||x.d>60);
-  $('#list').innerHTML=list.length?list.map(card).join(''):`<div class="msg">${empty}</div>`;
-  window.scrollTo(0,0);
+function render(){
+  let l=items;
+  if(S.hideShorts)l=l.filter(x=>x.d===0||x.d>60);
+  shown=l;
+  const el=$('#list');el.className='l-'+S.layout;
+  el.innerHTML=l.length?l.map(card).join(''):`<div class="msg">${mode.t==='saved'?'Nothing saved yet. Open a video and tap Save.':'No videos found.'}</div>`;
 }
 function note(t){$('#list').innerHTML=`<div class="msg">${t}</div>`}
 function needKey(){
   if(S.key)return false;
-  note('Add your YouTube API key in Settings to get started.');openSettings();return true;
+  note('Add your YouTube API key to start. Tap Tweaks below.');openSettings();return true;
 }
-async function home(){
-  $('#title').textContent='Trending';
+async function load(){
+  const my=++rid;
+  if(mode.t==='saved'){items=saved;render();window.scrollTo(0,0);return}
   if(needKey())return;
   note('Loading…');
   try{
-    const j=await api('videos',{part:'snippet,contentDetails,statistics',chart:'mostPopular',maxResults:30});
-    show(j.items.map(norm),'Nothing trending right now.');
-  }catch(e){note('Could not load: '+esc(e.message))}
+    let list;
+    if(mode.t==='search'){
+      const s=await api('search',{part:'snippet',type:'video',maxResults:S.per,q:mode.q,regionCode:S.region});
+      const ids=s.items.map(i=>i.id.videoId).filter(Boolean).join(',');
+      list=ids?(await api('videos',{part:'snippet,contentDetails,statistics',id:ids})).items:[];
+    }else{
+      list=(await api('videos',{part:'snippet,contentDetails,statistics',chart:'mostPopular',maxResults:S.per,regionCode:S.region,videoCategoryId:mode.c})).items;
+    }
+    if(my!==rid)return;
+    items=list.map(norm);
+    if(S.avatars)await avatars(items);
+    if(my!==rid)return;
+    render();window.scrollTo(0,0);
+  }catch(e){if(my===rid)note('Couldn’t load: '+esc(e.message))}
 }
-async function search(q){
-  $('#title').textContent='Results for “'+q+'”';
-  if(needKey())return;
-  note('Searching…');
-  try{
-    const s=await api('search',{part:'snippet',type:'video',maxResults:30,q});
-    const ids=s.items.map(i=>i.id.videoId).filter(Boolean).join(',');
-    if(!ids)return show([],'No videos found. Try different words.');
-    const j=await api('videos',{part:'snippet,contentDetails,statistics',id:ids});
-    show(j.items.map(norm),'No videos found. Try different words.');
-  }catch(e){note('Could not search: '+esc(e.message))}
+function sync(){
+  $('#chips').style.display=mode.t==='trend'?'flex':'none';
+  $('#sub').classList.toggle('show',mode.t!=='trend');
+  $('#subt').textContent=mode.t==='search'?'Results for “'+mode.q+'”':'Saved videos';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(mode.t==='saved'?'saved':'home')));
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',(b.dataset.c||'')===String(mode.c||'')));
 }
-function savedView(){
-  $('#title').textContent='Saved';
-  show(saved,'Nothing saved yet. Open a video and tap Save.');
+function setMode(m){mode=m;sync();load()}
+
+/* search */
+function histView(){$('#hist').innerHTML=hist.map(h=>`<button class="h" data-q="${esc(h)}">${ic('clock')}<span>${esc(h)}</span></button>`).join('')}
+function openSearch(){histView();$('#sov').classList.add('open');setTimeout(()=>$('#q').focus(),60)}
+function doSearch(q){
+  q=q.trim();if(!q)return;
+  hist=[q,...hist.filter(h=>h!==q)].slice(0,10);store.set('mt_hist',hist);
+  $('#sov').classList.remove('open');$('#q').blur();setMode({t:'search',q});
 }
-function go(t){
-  if(t==='set'){openSettings();return}
-  tab=t;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  t==='home'?home():savedView();
-}
+$('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#q').value)};
+$('#hist').onclick=e=>{const b=e.target.closest('.h');if(b){$('#q').value=b.dataset.q;doSearch(b.dataset.q)}};
+$('#sb').onclick=()=>$('#sov').classList.remove('open');
+$('#hs').onclick=openSearch;
+
+/* player */
+function saveBtn(){const has=saved.some(s=>s.id===cur.id);$('#ps').classList.toggle('on',has);$('#ps').innerHTML=ic('save',20)+'<span>'+(has?'Saved':'Save')+'</span>'}
 function openPlayer(x){
   cur=x;
-  $('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  $('#pt').textContent=x.title;$('#pch').textContent=x.ch;
-  btn();$('#player').classList.add('open');
+  $('#vid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.id}?autoplay=${S.autoplay?1:0}&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('#pt').textContent=x.title;
+  $('#pm').textContent=[x.ch,x.v?views(x.v)+' views':'',x.pub?ago(x.pub):''].filter(Boolean).join(' · ');
+  $('#pyt').href='https://www.youtube.com/watch?v='+x.id;
+  saveBtn();
+  $('#upl').innerHTML=shown.filter(v=>v.id!==x.id).slice(0,20).map(card).join('');
+  $('#player').classList.add('open');$('#player').scrollTop=0;
 }
-function btn(){$('#ps').textContent=saved.some(s=>s.id===cur.id)?'Remove from saved':'Save video'}
-function closePlayer(){$('#vid').innerHTML='';$('#player').classList.remove('open')}
-function openSettings(){
-  $('#key').value=S.key;$('#font').value=S.font;$('#light').checked=S.light;$('#shorts').checked=S.hideShorts;
-  $('#sw').innerHTML=COLORS.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===S.accent?'on':''}" aria-label="Accent ${c}"></button>`).join('');
-  $('#settings').classList.add('open');
-}
-
-$('#sf').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q){$('#q').blur();search(q)}};
-$('#list').onclick=e=>{const c=e.target.closest('.card');if(c&&cache[c.dataset.id])openPlayer(cache[c.dataset.id])};
-$('#pc').onclick=closePlayer;
+$('#pcl').onclick=()=>{$('#vid').innerHTML='';$('#player').classList.remove('open')};
 $('#ps').onclick=()=>{
-  saved=saved.some(s=>s.id===cur.id)?saved.filter(s=>s.id!==cur.id):[cur,...saved];
-  store.set('mt_saved',saved);btn();
-  if(tab==='saved')savedView();
+  const has=saved.some(s=>s.id===cur.id);
+  saved=has?saved.filter(s=>s.id!==cur.id):[cur,...saved];
+  store.set('mt_saved',saved);saveBtn();
+  if(mode.t==='saved'){items=saved;render()}
 };
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
-$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.accent=b.dataset.c;theme();openSettingsKeep()};
-function openSettingsKeep(){document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.accent))}
-$('#font').onchange=e=>{S.font=e.target.value;theme()};
-$('#light').onchange=e=>{S.light=e.target.checked;theme()};
-$('#save').onclick=$('#sc').onclick=()=>{
-  const k=$('#key').value.trim(),changed=k!==S.key||$('#shorts').checked!==S.hideShorts;
-  S.key=k;S.hideShorts=$('#shorts').checked;
-  store.set('mt_settings',S);theme();
-  $('#settings').classList.remove('open');
-  if(changed)go(tab);
+$('#psh').onclick=async()=>{
+  const url='https://youtu.be/'+cur.id;
+  try{if(navigator.share)await navigator.share({title:cur.title,url});else await navigator.clipboard.writeText(url)}catch(e){}
 };
-$('#clear').onclick=()=>{saved=[];store.set('mt_saved',saved);$('#clear').textContent='Cleared';setTimeout(()=>$('#clear').textContent='Clear saved videos',1500)};
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&cache[c.dataset.id])openPlayer(cache[c.dataset.id])});
 
-theme();
-home();
+/* tweaks */
+const CTL=[
+ 'Account',
+ {k:'key',l:'YouTube API key',t:'pw'},
+ {t:'q'},
+ 'Look',
+ {k:'accent',l:'Accent color',t:'color'},
+ {t:'sw'},
+ {k:'bg',l:'Background',t:'sel',o:[['dark','Dark'],['black','Black'],['light','Light']]},
+ {k:'font',l:'Font',t:'sel',o:[['yt','YouTube-like'],['sys','System'],['round','Rounded'],['serif','Serif'],['mono','Mono']]},
+ {k:'radius',l:'Corner radius',t:'rng',min:0,max:28},
+ {k:'gap',l:'Spacing',t:'rng',min:6,max:36},
+ {k:'fs',l:'Text size',t:'rng',min:12,max:19},
+ 'Feed',
+ {k:'layout',l:'Layout',t:'sel',o:[['card','Big cards'],['grid','2-column grid'],['list','Compact list']]},
+ {k:'avatars',l:'Channel pictures',t:'chk',r:1},
+ {k:'showViews',l:'View counts',t:'chk'},
+ {k:'showDate',l:'Upload dates',t:'chk'},
+ {k:'showDur',l:'Duration badges',t:'chk'},
+ {k:'hideShorts',l:'Hide Shorts',t:'chk'},
+ {k:'region',l:'Trending region',t:'sel',r:1,o:[['US','United States'],['GB','United Kingdom'],['CA','Canada'],['AU','Australia'],['IN','India'],['DE','Germany'],['JP','Japan'],['BR','Brazil']]},
+ {k:'per',l:'Videos per load',t:'sel',r:1,n:1,o:[[12,'12'],[24,'24'],[36,'36'],[50,'50']]},
+ {k:'autoplay',l:'Autoplay videos',t:'chk'}
+];
+function ctl(c){
+  if(typeof c==='string')return `<h3>${c}</h3>`;
+  if(c.t==='q')return '<p class="hint" id="qm"></p>';
+  if(c.t==='sw')return `<div class="sw">${SW.map(x=>`<button data-sw="${x}" style="background:${x}" class="${x===S.accent?'on':''}" aria-label="${x}"></button>`).join('')}</div>`;
+  const v=S[c.k],a=`data-k="${c.k}"${c.r?' data-r="1"':''}${c.n||c.t==='rng'?' data-n="1"':''}`;
+  let f;
+  if(c.t==='pw')f=`<input type="password" ${a} value="${esc(v)}" placeholder="Paste key" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  else if(c.t==='color')f=`<input type="color" ${a} value="${v}">`;
+  else if(c.t==='sel')f=`<select ${a}>${c.o.map(o=>`<option value="${o[0]}"${String(o[0])===String(v)?' selected':''}>${o[1]}</option>`).join('')}</select>`;
+  else if(c.t==='rng')f=`<input type="range" ${a} min="${c.min}" max="${c.max}" value="${v}">`;
+  else f=`<input type="checkbox" ${a}${v?' checked':''}>`;
+  return `<div class="row"><span>${c.l}</span>${f}</div>`;
+}
+function tj(){
+  const t=$('#tj');if(!t||document.activeElement===t)return;
+  const j=Object.assign({},S);delete j.key;t.value=JSON.stringify(j,null,1);
+}
+function buildSettings(){
+  const j=Object.assign({},S);delete j.key;
+  $('#sbody').innerHTML=CTL.map(ctl).join('')+
+  `<h3>Theme JSON</h3><p class="hint">Copy your whole look, edit it, and paste it back to apply.</p><textarea id="tj" spellcheck="false" autocapitalize="off">${esc(JSON.stringify(j,null,1))}</textarea><div><button class="btn" id="tja">Apply JSON</button><button class="btn g" id="tjc">Copy</button><button class="btn g" id="rst">Reset look</button><button class="btn g" id="clr">Clear saved</button></div>`;
+  $('#qm').textContent='API units used today (approx.): '+Q.n+' of 10,000. Searches cost 100, everything else costs 1.';
+}
+function openSettings(){buildSettings();$('#settings').classList.add('open')}
+function put(k,v,rf){
+  S[k]=v;store.set('mt2_settings',S);theme();
+  if(rf||k==='key')dirty=true;
+  if(items.length)render();
+  tj();
+}
+$('#sbody').addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.k;if(!k)return;
+  let v=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.n)v=+v;
+  put(k,v,t.dataset.r);
+});
+$('#sbody').addEventListener('click',e=>{
+  const id=e.target.id,sw=e.target.dataset.sw;
+  if(sw){put('accent',sw);buildSettings();return}
+  if(id==='tja'){
+    try{
+      const j=JSON.parse($('#tj').value);
+      Object.keys(j).forEach(k=>{if(k in DEF&&k!=='key')S[k]=j[k]});
+      store.set('mt2_settings',S);dirty=true;theme();if(items.length)render();buildSettings();
+    }catch(err){alert('That JSON is not valid.')}
+  }
+  if(id==='tjc'){try{navigator.clipboard.writeText($('#tj').value);e.target.textContent='Copied'}catch(err){}}
+  if(id==='rst'){const k=S.key;S=Object.assign({},DEF,{key:k});store.set('mt2_settings',S);theme();if(items.length)render();buildSettings()}
+  if(id==='clr'){saved=[];store.set('mt_saved',saved);if(mode.t==='saved'){items=[];render()}e.target.textContent='Cleared'}
+});
+$('#sc').onclick=()=>{$('#settings').classList.remove('open');if(dirty){dirty=false;load()}};
+
+/* nav + chips */
+$('nav').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const t=b.dataset.t;
+  if(t==='home')setMode({t:'trend',c:''});
+  else if(t==='saved')setMode({t:'saved'});
+  else if(t==='find')openSearch();
+  else openSettings();
+};
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)setMode({t:'trend',c:b.dataset.c})};
+$('#logo').onclick=()=>setMode({t:'trend',c:''});
+$('#subx').onclick=()=>setMode({t:'trend',c:''});
+
+/* init */
+document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic)));
+$('#chips').innerHTML=CH.map(c=>`<button class="chip" data-c="${c[1]}">${c[0]}</button>`).join('');
+$('#psh').innerHTML=ic('share',20)+'<span>Share</span>';
+$('#pyt').innerHTML=ic('ext',20)+'<span>YouTube</span>';
+theme();sync();load();
 </script>
 </body>
 </html>
