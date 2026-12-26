@@ -4,13 +4,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>MyTube</title>
 <script>
-fetch('https://raw.githubusercontent.com/scooterboy1531/my-youtube/06394118f3b8c4262a02bc6ed17a268f72339da2/index.html')
-.then(r=>{if(!r.ok)throw 0;return r.text()})
-.then(h=>{
+(async()=>{
+const R='scooterboy1531/my-youtube';
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.text()};
+const raw=s=>get('https://raw.githubusercontent.com/'+R+'/'+s+'/index.html');
+let h=await raw('06394118f3b8c4262a02bc6ed17a268f72339da2'),v4='';
+try{
+v4=localStorage.getItem('v4code')||'';
+if(!v4){
+const list=JSON.parse(await get('https://api.github.com/repos/'+R+'/commits?path=index.html'));
+for(const c of list){
+const t=await raw(c.sha);
+if(t.startsWith('/* MyTube v4')){v4=t;localStorage.setItem('v4code',t);break}
+}
+}
+}catch(e){}
 const i=h.lastIndexOf('</body>');
 document.open();
-document.write(h.slice(0,i)+'<script src="v4.js"><\/script>'+h.slice(i));
+document.write(h.slice(0,i)+'<script>'+v4+'<\/script>'+h.slice(i));
 document.close();
-})
-.catch(()=>document.write('Could not load. Refresh to try again.'));
+})().catch(()=>document.write('Could not load. Refresh to try again.'));
 </script>
